@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>井字棋</title>
+    <link rel="stylesheet" href="TicTacToe.css">
+</head>
+<body>
+    <div class="container">
+        <h1>井字棋</h1>
+
+        <div class="score-board">
+            <div>红叉: <span id="redScore">0</span></div>
+            <div>蓝圈: <span id="blueScore">0</span></div>
+        </div>
+
+        <div class="game-info">
+            当前: <span id="currentPlayer" class="red">红叉</span>
+        </div>
+        <div class="mode-select" style="margin-bottom: 12px;">
+            <label style="margin-right: 16px; cursor: pointer;">
+                <input type="radio" name="mode" value="pvp" checked> 双人对战
+            </label>
+            <label style="cursor: pointer;">
+                <input type="radio" name="mode" value="pve"> 人机对战
+            </label>
+        </div>
+
+        <div class="result" id="result"></div>
+
+        <div class="board" id="board">
+            <button class="cell" data-index="0"></button>
+            <button class="cell" data-index="1"></button>
+            <button class="cell" data-index="2"></button>
+            <button class="cell" data-index="3"></button>
+            <button class="cell" data-index="4"></button>
+            <button class="cell" data-index="5"></button>
+            <button class="cell" data-index="6"></button>
+            <button class="cell" data-index="7"></button>
+            <button class="cell" data-index="8"></button>
+        </div>
+
+        <button class="btn" id="restartBtn">重新开始</button>
+    </div>
+    <script src="TicTacToe.js"></script>
+</body>
+</html>

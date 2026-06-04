@@ -1,0 +1,164 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #fff;
+    padding: 16px;
+}
+
+.container {
+    text-align: center;
+    padding: 16px;
+}
+
+h1 {
+    font-size: 1.8em;
+    font-weight: 400;
+    color: #222;
+    margin-bottom: 20px;
+    letter-spacing: 4px;
+}
+
+.score-board {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 12px;
+    font-size: 0.95em;
+    color: #444;
+}
+
+.game-info {
+    font-size: 0.95em;
+    color: #444;
+    margin-bottom: 12px;
+}
+
+.game-info span {
+    font-weight: 600;
+}
+.game-info span.red { color: #c0392b; }
+.game-info span.blue { color: #2980b9; }
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 4px;
+    margin: 12px auto;
+    background: #222;
+    padding: 4px;
+    width: min(320px, 92vw);
+    aspect-ratio: 1;
+}
+
+.cell {
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    border: none;
+    font-size: clamp(1.8em, 7vw, 2.8em);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    transition: background 0.15s;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    padding: 0;
+}
+
+.cell:hover {
+    background: #f5f5f5;
+}
+
+.cell.taken {
+    cursor: default;
+}
+
+.cell.x { color: #c0392b; }
+.cell.o { color: #2980b9; }
+
+.cell.winner {
+    background: #222 !important;
+    color: #fff !important;
+}
+
+.btn {
+    padding: 10px 24px;
+    font-size: 0.9em;
+    background: #fff;
+    color: #222;
+    border: 1.5px solid #222;
+    cursor: pointer;
+    margin-top: 16px;
+    font-family: inherit;
+    letter-spacing: 2px;
+    transition: background 0.15s, color 0.15s;
+}
+
+.btn:hover {
+    background: #222;
+    color: #fff;
+}
+
+.result {
+    font-size: 1.1em;
+    margin: 10px 0;
+    min-height: 24px;
+    color: #222;
+}
+
+/* 移动端适配 */
+@media (max-width: 480px) {
+    body {
+        padding: 8px;
+    }
+
+    h1 {
+        font-size: 1.5em;
+        letter-spacing: 2px;
+        margin-bottom: 14px;
+    }
+
+    .container {
+        padding: 8px;
+    }
+
+    .score-board {
+        gap: 16px;
+        font-size: 0.9em;
+        margin-bottom: 8px;
+    }
+
+    .game-info {
+        font-size: 0.9em;
+        margin-bottom: 8px;
+    }
+
+    .board {
+        width: min(340px, 94vw);
+        gap: 3px;
+        padding: 3px;
+        margin: 8px auto;
+    }
+
+    .btn {
+        padding: 12px 28px;
+        font-size: 1em;
+    }
+
+    .result {
+        font-size: 1em;
+    }
+}

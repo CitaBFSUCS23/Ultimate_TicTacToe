@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>终极井字棋</title>
+    <link rel="stylesheet" href="Ultimate_TicTacToe.css">
+</head>
+<body>
+    <div class="container">
+        <h1>终极井字棋</h1>
+
+        <div class="score-board">
+            <div>红叉: <span id="redScore">0</span></div>
+            <div>蓝圈: <span id="blueScore">0</span></div>
+        </div>
+
+        <div class="game-info">
+            <div>当前: <span id="currentPlayer" class="red">红叉</span></div>
+            <div>下一区域: <span id="nextBoard">任意</span></div>
+        </div>
+
+        <div class="mode-select" style="margin-bottom: 12px;">
+            <label style="margin-right: 16px; cursor: pointer;">
+                <input type="radio" name="mode" value="pvp" checked> 双人对战
+            </label>
+            <label style="cursor: pointer;">
+                <input type="radio" name="mode" value="pve"> 人机对战
+            </label>
+        </div>
+
+        <div class="result" id="result"></div>
+
+        <div class="ultimate-board" id="ultimateBoard"></div>
+
+        <div class="controls">
+            <button class="btn" id="restartBtn">重新开始</button>
+            <button class="btn" id="rulesBtn">规则</button>
+        </div>
+
+        <div class="modal" id="rulesModal">
+            <div class="modal-content">
+                <h2>规则</h2>
+                <ol>
+                    <li>9个3×3小棋盘组成大棋盘</li>
+                    <li>首步可落任何空位</li>
+                    <li>落子位置决定对方下一步的大区域</li>
+                    <li>若目标区域已满或有胜者，可任意落子</li>
+                    <li>小棋盘连成一线即占领该区域</li>
+                    <li>大棋盘先连成一线者胜</li>
+                </ol>
+                <button class="btn" id="closeRulesBtn">关闭</button>
+            </div>
+        </div>
+    </div>
+    <script src="Ultimate_TicTacToe.js"></script>
+</body>
+</html>
